@@ -1,0 +1,29 @@
+# Hand-written GovLL texts. These win over the generated petitions.yml.
+en:
+  votes:
+    supports: Signatures
+  govll:
+    share:
+      label: Link to this petition
+      hint: Copy this link to share the petition.
+  geozones:
+    none: All of Links Land
+  layouts:
+    header:
+      open_gov: Links Land Petitions
+    footer:
+      copyright: "Constitutional Monarchy of Links Land, %{year}"
+      participation_title: Petitions
+      participation_text: Ask the Government and the Chamber of Commons to act on something that matters to you.
+  proposals:
+    index:
+      section_footer:
+        description: Anyone aged 13 or over can start a petition or sign one. Petitions that reach 4 signatures are considered by the Government for a response and for debate in the Chamber of Commons.
+  dashboard:
+    poster:
+      index:
+        intro_text: "<strong>I have started a petition on %{org}</strong> and it needs your signature."
+    mailer:
+      forward:
+        introduction: I have started a petition on %{org} and I need your signature to get it in front of the Government.
+        support: "Open the link below and press 'Sign this petition'. Petitions that reach 4 signatures are considered by the Government for a response and for debate in the Chamber of Commons."

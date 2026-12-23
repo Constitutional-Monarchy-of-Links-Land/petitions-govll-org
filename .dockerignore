@@ -37,3 +37,8 @@ node_modules/
 # Test results
 spec/examples.txt
 coverage/
+
+# GovLL: local and server secrets
+.env
+.env.*
+!deploy/.env.production.example

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html <%= common_html_attributes %>>
+  <head>
+    <%= render "layouts/common_head", default_title: setting["org_name"] %>
+    <%= render "layouts/meta_tags" %>
+    <%= raw setting["html.per_page_code_head"] %>
+  </head>
+
+  <%# GovLL: sign-in pages keep the govbanner and the normal site header, no photo panel or logo. %>
+  <body class="auth-page govll-auth public">
+    <script src="https://govll.org/_assets/embeds/govbanner.js"></script>
+    <div class="top-strip" aria-hidden="true"></div>
+    <%= render Layout::SkipToMainContentComponent.new %>
+    <%= raw setting["html.per_page_code_body"] %>
+
+    <div class="wrapper">
+      <%= render "layouts/header" %>
+
+      <div class="row">
+        <div class="small-12 medium-9 large-7 column">
+          <main id="main" class="auth-form <%= yield(:main_class) %>">
+            <%= render "layouts/flash" %>
+
+            <%= yield %>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <%= render Layout::FooterComponent.new %>
+    </div>
+  </body>
+</html>

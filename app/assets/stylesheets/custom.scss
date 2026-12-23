@@ -1,4 +1,273 @@
-// Override and add customized styles in this file.
-//
-// You can also create SCSS files in the app/assets/stylesheets/custom/
-// folder and they will be loaded automatically.
+// GovLL petitions (petitions.govll.org) on CONSUL Democracy.
+// Plain, dense and institutional: 2px corners, 1px hairlines, no shadows or lifts.
+
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/public-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/public-sans-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/public-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/public-sans-latin-700-normal.woff2") format("woff2"); }
+
+body,
+h1, h2, h3, h4, h5, h6,
+button, input, select, textarea {
+  font-family: "Public Sans", "Helvetica", "Arial", sans-serif !important;
+}
+
+// No logo until one is supplied: the site name is set as text.
+.top-bar h1 .site-name {
+  display: inline-block;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 0.5rem 0;
+}
+
+.top-strip {
+  height: 4px;
+  background: #cd8544;
+}
+
+// CMLL accessibility guide: a visible focus state on plain :focus, mouse included.
+a, button, summary, input, select, textarea, label, [tabindex],
+[type="button"], [type="submit"], .button {
+  &:focus,
+  &:focus:not(:focus-visible) {
+    outline: 3px solid #0b0c0c !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 6px #ffcd4a !important;
+  }
+}
+
+// Flat surfaces: no rounded pills, no drop shadows.
+.button,
+button,
+input,
+select,
+textarea,
+.callout,
+.panel,
+.label,
+.badge {
+  border-radius: 2px !important;
+}
+
+.panel,
+.callout,
+.card {
+  box-shadow: none !important;
+}
+
+.button {
+  font-weight: 600;
+  text-transform: none;
+}
+
+// ---------------------------------------------------------------------------
+// Polish round 1: strip CONSUL's decoration down to the plain GovLL look.
+// ---------------------------------------------------------------------------
+
+$govll-navy: #0d2b6e;
+$govll-navy-dark: #081d4b;
+$govll-ink: #0b0c0c;
+$govll-rule: #c9ced6;
+$govll-tint: #f3f4f6;
+
+// No all-caps anywhere: sentence case headings and labels.
+h1, h2, h3, h4, h5, h6,
+.sidebar-title,
+.help-header h1,
+.section-header h1,
+.button,
+label {
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+// Page header band: no lightbulb icon, sentence-case title, hairline under it.
+.help-header,
+.section-header {
+  background: $govll-tint !important;
+
+  img.align-top { display: none; }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+
+// Sidebar headings: full-width 1px rule instead of the short brand bar.
+.sidebar-title,
+aside h2 {
+  display: block !important;
+  border-top: 1px solid $govll-rule !important;
+  padding-top: 0.5rem !important;
+  font-size: 1.125rem !important;
+  font-weight: 700;
+}
+
+.sidebar-divider { border-top: 0 !important; }
+
+// Homepage feed titles: no 4px accent bar, a full-width hairline underneath instead.
+h2.title,
+h3.title {
+  border-top: 0 !important;
+  display: block !important;
+  padding-top: 0 !important;
+}
+
+.widget-feed > header {
+  border-bottom: 1px solid $govll-rule;
+  margin-bottom: 0.75rem;
+}
+
+// Petition titles: big but not shouting.
+.proposal-show h1,
+#proposal_show h1 {
+  font-size: 2.25rem !important;
+  line-height: 1.2 !important;
+}
+
+// Section headings in the main column (e.g. "Related content").
+main section h2,
+.relation-content h2,
+.related-content h2 {
+  font-size: 1.5rem !important;
+}
+
+// Cards: flat panels on a hairline, no shadow or lift.
+.proposal .panel,
+.proposal.panel,
+.panel {
+  border: 1px solid $govll-rule !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+// Tags: square-cornered hairline labels, not grey pills.
+.tags a,
+ul.tags li a,
+.tag-cloud a {
+  background: #fff !important;
+  border: 1px solid $govll-rule !important;
+  border-radius: 2px !important;
+  color: $govll-navy !important;
+  font-size: 0.875rem;
+  padding: 0.125rem 0.5rem !important;
+
+  &:hover { border-color: $govll-navy !important; text-decoration: underline; }
+}
+
+// Sign button: solid navy, no orange.
+.button,
+.button-support,
+button.button-support {
+  background: $govll-navy !important;
+  border: 1px solid $govll-navy !important;
+  color: #fff !important;
+  border-radius: 2px !important;
+
+  &:hover { background: $govll-navy-dark !important; border-color: $govll-navy-dark !important; }
+}
+
+// On the navy header the button flips to white with navy text.
+header .button,
+.top-bar .button {
+  background: #fff !important;
+  border-color: #fff !important;
+  color: $govll-navy !important;
+
+  &:hover { background: $govll-tint !important; border-color: $govll-tint !important; }
+}
+
+.button.hollow,
+a.button.hollow {
+  background: #fff !important;
+  color: $govll-navy !important;
+
+  &:hover { background: $govll-tint !important; }
+}
+
+// Signature progress: hairline track with a navy fill.
+.supports .progress,
+.progress {
+  background: #fff !important;
+  border: 1px solid $govll-ink !important;
+  border-radius: 0 !important;
+  height: 0.75rem !important;
+
+  .meter {
+    background: $govll-navy !important;
+    border-radius: 0 !important;
+  }
+}
+
+.supports .percentage { color: $govll-ink !important; }
+
+// Author initials: square chip, not a coloured circle.
+.initialjs-avatar,
+.author-photo {
+  border-radius: 2px !important;
+  background-color: $govll-navy !important;
+}
+
+// Plain copy-link share field.
+.govll-share {
+  label { font-weight: 600; margin-bottom: 0.25rem; }
+  input { font-size: 0.875rem; margin-bottom: 0.25rem; }
+  .help-text { font-size: 0.875rem; color: #505a5f; }
+}
+
+// Tabs (most active / highest rated / newest): plain underline on the current one.
+.menu.simple .is-active a,
+.order-links .is-active a {
+  border-bottom: 3px solid $govll-navy !important;
+}
+
+// Content pages (privacy notice, terms): readable document typography.
+.custom-page {
+  h1 { font-size: 2.25rem; margin-bottom: 0.5rem; }
+
+  h1 + h2 {
+    font-size: 1.25rem !important;
+    font-weight: 400;
+    color: #3b4148;
+    margin-bottom: 1.5rem;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
+  }
+
+  main h2,
+  .column > h2:not(:first-of-type) {
+    font-size: 1.5rem !important;
+    margin-top: 2rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid $govll-rule;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    border: 1px solid $govll-rule;
+  }
+
+  th,
+  td {
+    border: 1px solid $govll-rule;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th,
+  thead td {
+    background: $govll-tint;
+    font-weight: 700;
+  }
+
+  tbody tr { background: #fff !important; }
+}

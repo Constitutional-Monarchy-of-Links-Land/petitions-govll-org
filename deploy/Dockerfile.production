@@ -1,0 +1,46 @@
+# Production image for petitions.govll.org (CONSUL Democracy).
+# Build from the repo root:  docker build -f deploy/Dockerfile.production -t consul-petitions:prod .
+FROM ruby:3.4.11-trixie
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    RAILS_ENV=production \
+    RAILS_ROOT=/var/www/consul \
+    BUNDLE_WITHOUT="development:test" \
+    BUNDLE_DEPLOYMENT=1 \
+    RAILS_SERVE_STATIC_FILES=1 \
+    RAILS_LOG_TO_STDOUT=1 \
+    PATH=/usr/local/node/bin:$PATH
+
+RUN apt-get update -qq \
+ && apt-get install -y --no-install-recommends build-essential imagemagick libpq-dev postgresql-client \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR $RAILS_ROOT
+
+# Node is only needed to install the front-end packages the asset pipeline reads.
+COPY .node-version ./
+RUN curl -sL https://github.com/nodenv/node-build/archive/master.tar.gz | tar xz -C /tmp/ \
+ && /tmp/node-build-master/bin/node-build "$(cat .node-version)" /usr/local/node \
+ && rm -rf /tmp/node-build-master
+
+COPY .ruby-version Gemfile Gemfile.lock Gemfile_custom ./
+RUN bundle install --jobs 4 && rm -rf /usr/local/bundle/cache
+
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
+
+COPY . .
+# Secrets come from environment variables (see deploy/.env.production.example).
+RUN cp deploy/secrets.yml config/secrets.yml \
+ && cp deploy/puma.rb config/puma/docker.rb \
+ && cp config/database.yml.example config/database.yml \
+ && SECRET_KEY_BASE_DUMMY=1 bundle exec rake assets:precompile \
+ && rm -rf node_modules tmp/cache
+
+RUN useradd --create-home --shell /bin/bash consul \
+ && mkdir -p tmp/pids log storage public/system \
+ && chown -R consul:consul tmp log storage public/system
+USER consul
+
+EXPOSE 3000
+CMD ["bundle", "exec", "puma", "-C", "config/puma/docker.rb"]

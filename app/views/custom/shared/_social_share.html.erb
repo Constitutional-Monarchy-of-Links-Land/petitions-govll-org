@@ -1,0 +1,12 @@
+<%# GovLL: no third-party share buttons (no trackers). A plain link to copy instead. %>
+<% share_url = local_assigns[:url].presence || request.original_url %>
+<% if local_assigns[:share_title].present? %>
+  <div id="social-share" class="sidebar-divider"></div>
+  <h2 class="sidebar-title"><%= share_title %></h2>
+<% end %>
+<div class="govll-share">
+  <label for="govll-share-url"><%= t("govll.share.label") %></label>
+  <input id="govll-share-url" type="text" readonly value="<%= share_url %>"
+         aria-describedby="govll-share-hint" onfocus="this.select()">
+  <p id="govll-share-hint" class="help-text"><%= t("govll.share.hint") %></p>
+</div>
