@@ -24,6 +24,15 @@
 
       <main id="main" class="public-content <%= yield(:main_class) %>">
         <%= render "layouts/flash" %>
+        <% if Setting["govll.signup_closed"].present? && !current_user %>
+          <div class="govll-notice" role="status">
+            <div class="row column">
+              <p><strong><%= t("govll.signup_closed.banner_title") %></strong>
+                <%= t("govll.signup_closed.banner_text") %>
+                <%= link_to t("govll.signup_closed.banner_link"), new_user_registration_path %></p>
+            </div>
+          </div>
+        <% end %>
         <%= yield %>
       </main>
     </div>

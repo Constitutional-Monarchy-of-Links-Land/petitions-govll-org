@@ -3,6 +3,15 @@ en:
   votes:
     supports: Signatures
   govll:
+    signup_closed:
+      title: Signing up is paused for now
+      reason: "We are moving our email to a new provider. Every new account needs a confirmation email before it can sign a petition, and we cannot send those emails until the move is finished, so we have paused new accounts rather than leave you waiting for an email that will not arrive."
+      meanwhile: You can still read every petition and see how many signatures each one has. Sign-up will reopen as soon as email is working again, so please check back soon.
+      thanks: Thank you for your patience, and sorry for the wait.
+      browse: Read the petitions
+      banner_title: Signing up is paused for now.
+      banner_text: We are moving to a new email provider, so we cannot send the confirmation emails new accounts need. You can still read every petition.
+      banner_link: Why is this?
     share:
       label: Link to this petition
       hint: Copy this link to share the petition.

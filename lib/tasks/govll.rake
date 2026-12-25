@@ -104,6 +104,36 @@ namespace :govll do
     puts "Removed the seeded admin account."
   end
 
+  desc "Pause or reopen sign-up: rake govll:signup[closed] or rake govll:signup[open]"
+  task :signup, [:state] => :environment do |_task, args|
+    closed = args[:state].to_s == "closed"
+    abort "Say closed or open." unless %w[closed open].include?(args[:state].to_s)
+    Setting["govll.signup_closed"] = closed ? "true" : nil
+    puts "Sign-up is now #{closed ? 'paused' : 'open'}."
+  end
+
+  desc "Create a confirmed administrator with a random password, shown once to whoever runs this"
+  task :create_admin, [:email, :username] => :environment do |_task, args|
+    email = args[:email].to_s.strip.downcase
+    abort "Give an email address." if email.blank?
+    abort "An account with that email already exists." if User.exists?(email: email)
+
+    password = SecureRandom.alphanumeric(20)
+    user = User.new(
+      email: email,
+      username: args[:username].presence || "Petitions admin",
+      password: password,
+      password_confirmation: password,
+      terms_of_service: "1",
+      confirmed_at: Time.current
+    )
+    user.save!
+    user.create_administrator
+    puts "Administrator created: #{user.username} (#{email})"
+    puts "Password: #{password}"
+    puts "Write it down now: it is not stored anywhere else and will not be shown again."
+  end
+
   desc "Re-create the old site's 'National animal' petition, marked as a test, by the account with EMAIL"
   task :test_petition, [:email] => :environment do |_task, args|
     author = User.find_by!(email: args[:email].to_s.strip.downcase)

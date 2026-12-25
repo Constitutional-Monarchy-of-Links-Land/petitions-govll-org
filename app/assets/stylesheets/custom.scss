@@ -271,3 +271,14 @@ a.button.hollow {
 
   tbody tr { background: #fff !important; }
 }
+
+// Sign-up paused notice (Setting "govll.signup_closed")
+.govll-notice {
+  background: #fff7e0;
+  border-bottom: 1px solid #c9a227;
+  padding: 0.75rem 0;
+
+  p {
+    margin: 0;
+  }
+}
